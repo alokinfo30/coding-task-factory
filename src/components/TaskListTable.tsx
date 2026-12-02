@@ -2,6 +2,7 @@ import {
   ArrowDown,
   ArrowUp,
   ArrowUpDown,
+  Download,
   Eye,
   Play,
   RefreshCw,
@@ -10,6 +11,11 @@ import {
 } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import type { TaskPackage } from '../shared/types.ts';
+import {
+  formatTasksAsCsv,
+  formatTasksAsJson,
+  triggerTextDownload,
+} from '../lib/taskAnalytics.ts';
 import {
   extractRepoShortName,
   filterTasks,
@@ -186,6 +192,43 @@ export function TaskListTable({
                 {opt.label} ({counts[opt.value]})
               </button>
             ))}
+          </div>
+
+          <div className="inline-flex items-center gap-1.5">
+            <button
+              type="button"
+              disabled={visibleTasks.length === 0}
+              onClick={() => {
+                const stamp = new Date().toISOString().slice(0, 10);
+                triggerTextDownload(
+                  formatTasksAsCsv(visibleTasks),
+                  `coding-tasks-${stamp}.csv`,
+                  'text/csv;charset=utf-8'
+                );
+              }}
+              aria-label="Export current task list as CSV"
+              className="inline-flex items-center gap-1.5 rounded-md border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 disabled:cursor-not-allowed disabled:opacity-50 whitespace-nowrap shrink-0 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
+            >
+              <Download className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Export CSV</span>
+            </button>
+            <button
+              type="button"
+              disabled={visibleTasks.length === 0}
+              onClick={() => {
+                const stamp = new Date().toISOString().slice(0, 10);
+                triggerTextDownload(
+                  formatTasksAsJson(visibleTasks),
+                  `coding-tasks-${stamp}.json`,
+                  'application/json;charset=utf-8'
+                );
+              }}
+              aria-label="Export current task list as JSON"
+              className="inline-flex items-center gap-1.5 rounded-md border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 disabled:cursor-not-allowed disabled:opacity-50 whitespace-nowrap shrink-0 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
+            >
+              <Download className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Export JSON</span>
+            </button>
           </div>
         </div>
       </div>

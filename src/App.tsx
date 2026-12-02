@@ -16,6 +16,7 @@ import { StatusText } from './components/StatusText.tsx';
 import { TaskGenerator } from './components/TaskGenerator.tsx';
 import { TaskListTable } from './components/TaskListTable.tsx';
 import { TaskPackageInspector } from './components/TaskPackageInspector.tsx';
+import { ValidatedTrendChart } from './components/ValidatedTrendChart.tsx';
 import {
   deleteTaskPackage,
   fetchPresets,
@@ -340,6 +341,8 @@ export default function App() {
                     </div>
                   </div>
                 </div>
+
+                <ValidatedTrendChart tasks={tasks} />
 
                 <TaskGenerator
                   presets={presets}
